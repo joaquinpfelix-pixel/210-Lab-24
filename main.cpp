@@ -96,8 +96,10 @@ int main_menu()
     
     cin >> choice;
 
-    while (choice < 1 || choice > 4)
+    while (cin.fail() ||choice < 1 || choice > 4)
     {
+        cin.clear();
+        cin.ignore(IGNORE_SIZE, '\n');
         cout << "ERROR: Enter 1-4: ";
         cin >> choice;
     }
@@ -114,12 +116,20 @@ void add_goat(set<Goat> &trip,
 
     Goat g(names[randName], age, colors[randColor]);
 
-    trip.insert(g);
+    auto result = trip.insert(g);
+
+    if (result.second)
+    {
+        cout << "Goat added.\n";
     
-    cout << "Goat added.\n";
+    }
+    else
+    {
+        cout << "Duplicate Goat not added.\n";
+    }
 }
 
-Goat select_goat(set<Goat> trip)
+Goat select_goat(const set<Goat> trip)
 {
     int index = 1;
 
@@ -136,8 +146,10 @@ Goat select_goat(set<Goat> trip)
     cout << "Select goat: ";
     cin >> choice;
 
-    while (choice < 1 || choice >= index)
+    while (cin.fail() || choice < 1 || choice >= index)
     {
+        cin.clear();
+        cin.ignore(IGNORE_SIZE, '\n');
         cout << "ERROR: Invalid choice: ";
         cin >> choice;
     }
@@ -153,7 +165,7 @@ Goat select_goat(set<Goat> trip)
         index++;
     }
     
-    return Goat;
+    return Goat();
 }
 
 void delete_goat(set<Goat> &trip)
@@ -164,16 +176,13 @@ void delete_goat(set<Goat> &trip)
         return;
     }
 
-    int choice = select_goat(trip);
-
-    
-    Goat g = select_goat(trip)
+    Goat g = select_goat(trip);
     trip.erase(g);
 
     cout << "Goat deleted.\n";
 }
 
-void display_trip(set<Goat> trip)
+void display_trip(const set<Goat> trip)
 {
     if (trip.empty())
     {
