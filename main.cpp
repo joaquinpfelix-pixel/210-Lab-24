@@ -6,9 +6,12 @@
 #include "Goat.h"
 using namespace std;
 
-const int SZ_NAMES = 200, SZ_COLORS = 25, MAX_AGE = 20;
+const int SZ_NAMES = 200;
+const int SZ_COLORS = 25;
+const int MAX_AGE = 20;
+const int IGNORE_SIZE = 1000;
 
-Goat select_goat(set<Goat> trip);
+Goat select_goat(const set<Goat> trip);
 void delete_goat(set<Goat> &trip);
 void add_goat(set<Goat> &trip, string [], string []);
 void display_trip(const set<Goat> trip);
@@ -16,18 +19,39 @@ int main_menu();
 
 int main() {
     srand(time(0));
-    bool again;
+    
 
     // read & populate arrays for names and colors
     ifstream fin("names.txt");
+    if (!fin)
+    {
+        cout << "ERROR: COuld not open names.txt. Program will exit.\n";
+        return 0;
+    }
+
     string names[SZ_NAMES];
     int i = 0;
-    while (fin >> names[i++]);
+    
+    while (i < SZ_NAMES && fin >> names[i])
+    {
+        i++;
+    }
+   
     fin.close();
+
     ifstream fin1("colors.txt");
+    if (!fin1)
+    {
+        cout << "ERROR: Could not open colors.txt. Program will exit.\n";
+        return 1;
+    }
+    
     string colors[SZ_COLORS];
     i = 0;
-    while (fin1 >> colors[i++]);
+    while(fin1 >> colors[i] && i < SZ_COLORS)
+    {
+        i++;
+    }
     fin1.close();
 
     set<Goat> trip;
