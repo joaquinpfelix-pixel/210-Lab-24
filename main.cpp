@@ -11,10 +11,10 @@ const int SZ_COLORS = 25;
 const int MAX_AGE = 20;
 const int IGNORE_SIZE = 1000;
 
-Goat select_goat(const set<Goat> trip);
+Goat select_goat(const set<Goat>& trip);
 void delete_goat(set<Goat> &trip);
 void add_goat(set<Goat> &trip, string [], string []);
-void display_trip(const set<Goat> trip);
+void display_trip(const set<Goat>& trip);
 int main_menu();
 
 int main() {
@@ -25,8 +25,8 @@ int main() {
     ifstream fin("names.txt");
     if (!fin)
     {
-        cout << "ERROR: COuld not open names.txt. Program will exit.\n";
-        return 0;
+        cout << "ERROR: Could not open names.txt. Program will exit.\n";
+        return 1;
     }
 
     string names[SZ_NAMES];
@@ -48,7 +48,7 @@ int main() {
     
     string colors[SZ_COLORS];
     i = 0;
-    while(fin1 >> colors[i] && i < SZ_COLORS)
+    while(i < SZ_COLORS && fin1 >> colors[i])
     {
         i++;
     }
@@ -78,9 +78,6 @@ int main() {
         }
     } while (choice != 4);
 
-
-
-
     return 0;
 }
 
@@ -91,12 +88,12 @@ int main_menu()
     cout << "\n*** GOAT MANAGER 3001 ***\n";
     cout << "[1] Add a goat\n";
     cout << "[2] Delete a goat\n";
-    cout << "[3] set goats\n";
+    cout << "[3] List goats\n";
     cout << "[4] Quit\n";
     
     cin >> choice;
 
-    while (cin.fail() ||choice < 1 || choice > 4)
+    while (cin.fail() || choice < 1 || choice > 4)
     {
         cin.clear();
         cin.ignore(IGNORE_SIZE, '\n');
@@ -129,7 +126,7 @@ void add_goat(set<Goat> &trip,
     }
 }
 
-Goat select_goat(const set<Goat> trip)
+Goat select_goat(const set<Goat>& trip)
 {
     int index = 1;
 
@@ -154,7 +151,7 @@ Goat select_goat(const set<Goat> trip)
         cin >> choice;
     }
 
-    index = 2;
+    index = 1;
     for (const Goat& g: trip)
     {
         if (index == choice)
@@ -182,7 +179,7 @@ void delete_goat(set<Goat> &trip)
     cout << "Goat deleted.\n";
 }
 
-void display_trip(const set<Goat> trip)
+void display_trip(const set<Goat>& trip)
 {
     if (trip.empty())
     {
