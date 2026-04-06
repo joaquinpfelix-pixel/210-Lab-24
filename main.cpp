@@ -8,10 +8,10 @@ using namespace std;
 
 const int SZ_NAMES = 200, SZ_COLORS = 25, MAX_AGE = 20;
 
-int select_goat(list<Goat> trip);
-void delete_goat(list<Goat> &trip);
-void add_goat(list<Goat> &trip, string [], string []);
-void display_trip(list<Goat> trip);
+Goat select_goat(set<Goat> trip);
+void delete_goat(set<Goat> &trip);
+void add_goat(set<Goat> &trip, string [], string []);
+void display_trip(const set<Goat> trip);
 int main_menu();
 
 int main() {
@@ -30,7 +30,7 @@ int main() {
     while (fin1 >> colors[i++]);
     fin1.close();
 
-    list<Goat> trip;
+    set<Goat> trip;
     int choice;
 
     do {
@@ -67,7 +67,7 @@ int main_menu()
     cout << "\n*** GOAT MANAGER 3001 ***\n";
     cout << "[1] Add a goat\n";
     cout << "[2] Delete a goat\n";
-    cout << "[3] List goats\n";
+    cout << "[3] set goats\n";
     cout << "[4] Quit\n";
     
     cin >> choice;
@@ -81,7 +81,7 @@ int main_menu()
     return choice;
 }
 
-void add_goat(list<Goat> &trip,
+void add_goat(set<Goat> &trip,
               string names[], string colors[])
 {
     int randName = rand() % SZ_NAMES;
@@ -90,12 +90,12 @@ void add_goat(list<Goat> &trip,
 
     Goat g(names[randName], age, colors[randColor]);
 
-    trip.push_back(g);
+    trip.insert(g);
     
     cout << "Goat added.\n";
 }
 
-int select_goat(list<Goat> trip)
+Goat select_goat(set<Goat> trip)
 {
     int index = 1;
 
@@ -118,10 +118,21 @@ int select_goat(list<Goat> trip)
         cin >> choice;
     }
 
-    return choice;
+    index = 2;
+    for (const Goat& g: trip)
+    {
+        if (index == choice)
+        {
+            return g;
+        }
+
+        index++;
+    }
+    
+    return Goat;
 }
 
-void delete_goat(list<Goat> &trip)
+void delete_goat(set<Goat> &trip)
 {
     if (trip.empty())
     {
@@ -131,19 +142,18 @@ void delete_goat(list<Goat> &trip)
 
     int choice = select_goat(trip);
 
-    auto it = trip.begin();
-    advance(it, choice - 1);
-
-    trip.erase(it);
+    
+    Goat g = select_goat(trip)
+    trip.erase(g);
 
     cout << "Goat deleted.\n";
 }
 
-void display_trip(list<Goat> trip)
+void display_trip(set<Goat> trip)
 {
     if (trip.empty())
     {
-        cout << "No goats in the list.\n";
+        cout << "No goats in the set.\n";
         return;
     }
 
